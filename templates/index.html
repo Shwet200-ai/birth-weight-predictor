@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Birth Weight Form</title>
+  <style>
+    /* General body styling */
+    body {
+      background: #e8f0fe;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      margin: 0;
+      padding-top: 60px;
+      color: #1a237e;
+    }
+
+    /* Container for the form to control width and box styling */
+    form {
+      background: #ffffff;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(33, 150, 243, 0.2);
+      max-width: 400px;
+      width: 100%;
+    }
+
+    /* Heading styles */
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: #0d47a1;
+    }
+
+    /* Label styling */
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    /* Input fields styling */
+    input[type='number'] {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 20px;
+      border: 2px solid #90caf9;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+      outline: none;
+    }
+
+    input[type='number']:focus {
+      border-color: #2962ff;
+      box-shadow: 0 0 8px #2962ff;
+    }
+
+    /* Submit button styling */
+    button {
+      width: 100%;
+      background-color: #2962ff;
+      color: white;
+      padding: 12px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #0039cb;
+    }
+
+    h3 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: #0d47a1;
+    }
+  </style>
+</head>
+<body>
+  <form action="/predict" method="POST">
+    <h1>Predict Birth Weight of Your Child :</h1>
+    <label for="gestation">Gestation</label>
+    <input id="gestation" name="gestation" type="number" />
+    
+    <label for="parity">Parity</label>
+    <input id="parity" name="parity" type="number" />
+    
+    <label for="age">Age</label>
+    <input id="age" name="age" type="number" />
+
+    <label for="height">Height</label>
+    <input id="height" name="height" type="number" />
+    
+    <label for="weight">Weight</label>
+    <input id="weight" name="weight" type="number" />
+    
+    <label for="smoke">Smoke</label>
+    <input id="smoke" name="smoke" type="number" />
+  
+    <button type="submit">Predict Birth Weight</button>
+  </form>
+  <h3>Predicted Birth Weight: {{prediction}}</h3>
+</body>
+</html>
